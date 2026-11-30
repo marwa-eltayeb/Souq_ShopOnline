@@ -188,13 +188,13 @@ router.put("/info", checkAuth, (request, response) => {
     const id = request.query.id;
     const password = request.query.password;
 
-    const query = "UPDATE user SET password = ? WHERE id = ?"    
+    const query = "UPDATE user SET password = ? WHERE id = ? AND email = ?"    
    
     // Encrypt Password
     bcrypt.hash(password, 10, (error, hashedPassword) => {
         if(error) throw error
 
-        const args = [hashedPassword,id]
+        const args = [hashedPassword,id,request.userData]
 
         database.query(query, args, (error, result) => {
             if(result['affectedRows']  == 1){
